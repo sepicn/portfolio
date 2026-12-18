@@ -6,7 +6,7 @@ import { measure } from "@/lib/analytics";
 
 type Kind = "email" | "phone" | "whatsapp";
 
-function decode(value: string) {
+export function decodeContact(value: string) {
   return new TextDecoder().decode(Uint8Array.from(atob(value), (c) => c.charCodeAt(0)));
 }
 
@@ -46,7 +46,7 @@ export function RevealContact({
       <button
         type="button"
         onClick={() => {
-          setValue(decode(encoded));
+          setValue(decodeContact(encoded));
           measure({ name: "contact_reveal", method: kind });
         }}
         className="min-h-11 border border-ink bg-paper px-4 font-mono text-[13px] transition-colors hover:bg-ink hover:text-paper"

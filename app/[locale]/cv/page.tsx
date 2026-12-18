@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { encodeContact } from "@/lib/obfuscate";
 import { pageMetadata } from "@/lib/seo";
 import { pick, pickList } from "@/content/i18n";
 import {
@@ -129,9 +130,19 @@ export default async function CvPage({ params }: Props) {
           <address className="space-y-1 text-[15px] not-italic">
             <p>{pick(profile.location, locale)}</p>
             <p>
-              <a href={`mailto:${profile.email}`} className="hover:text-blue">
-                {profile.email}
-              </a>
+              {process.env.NEXT_PUBLIC_GITHUB_PAGES === "true" ? (
+                <a
+                  data-cv-email={encodeContact(profile.email)}
+                  href={locale === "en" ? "/en/contact/" : "/kontakt/"}
+                  className="hover:text-blue"
+                >
+                  {locale === "en" ? "Contact by email" : "Kontakt mejlom"}
+                </a>
+              ) : (
+                <a href={`mailto:${profile.email}`} className="hover:text-blue">
+                  {profile.email}
+                </a>
+              )}
             </p>
             <p>
               <a href={profile.phoneHref} className="hover:text-blue">

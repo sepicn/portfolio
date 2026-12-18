@@ -1,4 +1,6 @@
 import { h, hydrate, type ComponentType } from "preact";
+import { decodeContact } from "@/components/reveal-contact";
+import { measure } from "@/lib/analytics";
 import { widgets } from "@/components/widgets";
 import { bindHorizontal } from "@/components/motion/horizontal-pin";
 import { bindProcess } from "@/components/motion/process-pin";
@@ -20,4 +22,15 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-widget]")) {
   if (!Object.hasOwn(widgets, name)) throw new Error("Unknown widget: " + name);
   const Component = widgets[name] as unknown as ComponentType;
   hydrate(h(Component, JSON.parse(root.dataset.props!)), root);
+}
+
+// The public CV must print with a working address. Rendering it here keeps
+// Cloudflare's automatic email rewrite from injecting a second, blocked script.
+for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-cv-email]")) {
+  const address = decodeContact(link.dataset.cvEmail!);
+  link.href = "mailto:" + address;
+  link.textContent = address;
+  link.addEventListener("click", () =>
+    measure({ name: "contact_click", method: "email" }),
+  );
 }
