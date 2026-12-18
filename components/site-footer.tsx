@@ -18,10 +18,11 @@ export function SiteFooter({ consent }: { consent: boolean }) {
   const col = "border-rule-dark px-7 py-8";
   const h5 =
     "mb-4 font-mono text-[11px] font-medium tracking-[0.1em] text-blue-2 uppercase";
-  const li = "py-1.5 text-[16px] text-paper/85 transition-colors hover:text-blue-2";
+  const li =
+    "inline-block py-1.5 text-[16px] text-paper/85 transition-colors hover:text-blue-2";
 
   return (
-    <footer className="dark-sheet relative mt-32 overflow-hidden border-t border-ink">
+    <footer className="dark-sheet relative mt-32 overflow-hidden border-t border-ink pb-[var(--consent-height,0px)]">
       <div className="relative mx-auto max-w-[1440px]">
         <div className="grid grid-cols-2 border-b border-rule-dark lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div
@@ -120,7 +121,7 @@ export function SiteFooter({ consent }: { consent: boolean }) {
           </p>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-rule-dark px-7 py-4 pb-24 font-mono text-[12px] tracking-[0.04em] text-paper/70 lg:flex-row lg:justify-between lg:pb-4">
+        <div className="flex flex-col gap-2 border-t border-rule-dark px-7 py-4 pb-24 font-mono text-[12px] tracking-[0.04em] text-paper/70 lg:flex-row lg:justify-between lg:pb-8">
           <span>© {new Date().getFullYear()} Nikola Šepić</span>
           <span className="flex items-center gap-2">
             <span className="size-[7px] rounded-full bg-ok" aria-hidden="true" />

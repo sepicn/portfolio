@@ -29,6 +29,34 @@ export function ConsentBanner({ privacy }: { privacy: string }) {
     return () => window.removeEventListener(CONSENT_OPEN_EVENT, reopen);
   }, []);
 
+  // Reserve the actual banner height for focus scrolling, including at text
+  // zoom and after switching language. The fixed mobile bar has its own gap.
+  useEffect(() => {
+    const panel = dialog.current;
+    if (!open || !panel) return;
+    const root = document.documentElement;
+    const resize = new ResizeObserver(() => {
+      root.style.setProperty("--consent-height", panel.offsetHeight + "px");
+    });
+    resize.observe(panel);
+    // Browsers can leave a partially visible field behind a fixed overlay.
+    const reveal = (event: FocusEvent) => {
+      const field = event.target;
+      if (!(field instanceof HTMLElement) || !field.matches("input, textarea")) return;
+      const edge = panel.getBoundingClientRect().top - 8;
+      const rect = field.getBoundingClientRect();
+      if (rect.bottom > edge && rect.height < edge - 8) {
+        window.scrollBy({ top: rect.bottom - edge, behavior: "instant" });
+      }
+    };
+    document.addEventListener("focusin", reveal);
+    return () => {
+      resize.disconnect();
+      root.style.removeProperty("--consent-height");
+      document.removeEventListener("focusin", reveal);
+    };
+  }, [open]);
+
   if (!open) return null;
 
   const choose = (choice: ConsentChoice) => {
@@ -44,7 +72,7 @@ export function ConsentBanner({ privacy }: { privacy: string }) {
       ref={dialog}
       tabIndex={-1}
       aria-label={t("label")}
-      className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-xl border border-ink bg-paper p-5 text-[15px] text-ink-2 shadow-[0_20px_40px_-20px_oklch(0.2_0.04_265/0.45)] in-data-[menu=open]:hidden lg:bottom-5"
+      className="fixed inset-x-3 bottom-20 z-50 mx-auto max-h-[45dvh] max-w-xl overflow-y-auto border border-ink bg-paper p-5 text-[15px] text-ink-2 shadow-[0_20px_40px_-20px_oklch(0.2_0.04_265/0.45)] in-data-[menu=open]:hidden lg:bottom-5"
     >
       <p className="tag">{t("eyebrow")}</p>
       <p className="mt-2">

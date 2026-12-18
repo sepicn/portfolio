@@ -36,6 +36,10 @@
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     scroll-padding-top: 1.5rem;
+    scroll-padding-bottom: calc(var(--consent-height, 0px) + 2rem);
+    @media (width < 64rem) {
+      scroll-padding-bottom: calc(var(--consent-height, 0px) + 6rem);
+    }
   }
 
   body {
@@ -406,7 +410,13 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    overflow: hidden;
+    /* A second native scroll offset would fight the translated track on Tab. */
+    overflow: clip;
+  }
+
+  .hpin[data-pinned] .hpin-sticky:has(:focus-visible) {
+    /* The flex column is centered, so twice the inset lifts it by one banner. */
+    padding-bottom: calc(2 * var(--consent-height, 0px));
   }
 
   .hpin[data-pinned] .hpin-viewport {

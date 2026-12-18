@@ -69,6 +69,100 @@ test("skip link is the first focusable element", async ({ page }) => {
   await expect(page.locator("main")).toBeFocused();
 });
 
+test("tabbing in either direction exposes each project link", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Odbij" }).click();
+  const track = page.locator("#projekti .hpin-viewport");
+  const links = track.locator("a");
+  await track.focus();
+  const count = await links.count();
+  expect(count).toBeGreaterThan(1);
+  for (const direction of [1, -1]) {
+    for (let i = direction === 1 ? 0 : count - 2; i >= 0 && i < count; i += direction) {
+      await page.keyboard.press(direction === 1 ? "Tab" : "Shift+Tab");
+      const link = links.nth(i);
+      await expect(link).toBeFocused();
+      await expect
+        .poll(() =>
+          link.evaluate((el) => {
+            const rect = el.getBoundingClientRect();
+            return rect.left >= -1 && rect.right <= innerWidth + 1;
+          }),
+        )
+        .toBe(true);
+    }
+  }
+});
+
+test.describe("animated projects with the cookie banner open", () => {
+  test.use({ reducedMotion: "no-preference", viewport: { width: 1366, height: 768 } });
+  test("keyboard focus stays on a visible project link", async ({ page, isMobile }) => {
+    test.skip(isMobile, "the pinned animation runs on desktop");
+    await page.goto("/");
+    const banner = page.getByRole("region", { name: /kolačić/i });
+    await expect(banner).toBeVisible();
+    const track = page.locator("#projekti[data-pinned] .hpin-viewport");
+    await track.focus();
+    const links = track.locator("a");
+    let previous = -1;
+    for (const i of [0, 1, 2, 1, 0]) {
+      await page.keyboard.press(i > previous ? "Tab" : "Shift+Tab");
+      previous = i;
+      const link = links.nth(i);
+      await expect(link).toBeFocused();
+      await expect
+        .poll(() =>
+          link.evaluate((el) => {
+            const r = el.getBoundingClientRect();
+            return el.contains(
+              document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2),
+            );
+          }),
+        )
+        .toBe(true);
+    }
+  });
+});
+
+test("the open cookie banner leaves the focused form and footer accessible", async ({
+  page,
+}) => {
+  await page.goto("/kontakt");
+  const banner = page.getByRole("region", { name: /kolačić/i });
+  await expect(banner).toBeVisible();
+  await expect
+    .poll(() =>
+      page
+        .locator("html")
+        .evaluate((el) =>
+          parseFloat(getComputedStyle(el).getPropertyValue("--consent-height")),
+        ),
+    )
+    .toBeGreaterThan(0);
+  for (const target of [
+    page.locator("textarea"),
+    page.getByRole("button", { name: "Podešavanja kolačića" }),
+  ]) {
+    await target.focus();
+    await expect(target).toBeFocused();
+    await expect
+      .poll(async () => {
+        const box = await target.boundingBox();
+        const overlay = await banner.boundingBox();
+        return box && overlay && box.y >= 0 && box.y + box.height <= overlay.y;
+      })
+      .toBe(true);
+  }
+  await banner.getByRole("button", { name: "Odbij" }).click();
+  await expect
+    .poll(() =>
+      page
+        .locator("html")
+        .evaluate((el) => el.style.getPropertyValue("--consent-height")),
+    )
+    .toBe("");
+});
+
 test("sitemap and robots exist", async ({ request }) => {
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.status()).toBe(200);

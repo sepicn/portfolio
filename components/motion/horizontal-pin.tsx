@@ -52,7 +52,8 @@ export function bindHorizontal(outer: HTMLElement) {
   const inner = outer.querySelector<HTMLElement>(".hpin-viewport");
   const row = outer.querySelector<HTMLElement>(".hpin-track");
   if (!row || !inner) return;
-  const wide = window.matchMedia("(min-width: 1024px)");
+  // Short viewports need the full natural height of the cards and headings.
+  const wide = window.matchMedia("(min-width: 1024px) and (min-height: 700px)");
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   let frame = 0;
   let distance = 0;
@@ -111,16 +112,21 @@ export function bindHorizontal(outer: HTMLElement) {
   const request = () => {
     if (!frame) frame = requestAnimationFrame(paint);
   };
-  // A pinned track translates with vertical scrolling. Bring tabbed cards
-  // into view, including when tabbing backwards from the following section.
+  // A sliver of the next card can be visible without its link being visible.
+  // Move the native scroller to that card, including on a backwards Tab.
   const follow = (event: FocusEvent) => {
-    if (
-      !outer.hasAttribute("data-pinned") ||
-      !(event.target instanceof HTMLElement) ||
-      !event.target.matches(":focus-visible")
-    )
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || !target.matches(":focus-visible")) return;
+    const rect = target.getBoundingClientRect();
+    if (!outer.hasAttribute("data-pinned")) {
+      const bounds = inner.getBoundingClientRect();
+      if (rect.left < bounds.left || rect.right > bounds.right) {
+        const card = items().find((item) => item.contains(target));
+        if (card) inner.scrollTo({ left: card.offsetLeft, behavior: "instant" });
+      }
       return;
-    const rect = event.target.getBoundingClientRect();
+    }
+    // Pinned tracks translate with vertical scrolling instead.
     if (
       rect.left >= 0 &&
       rect.right <= window.innerWidth &&
