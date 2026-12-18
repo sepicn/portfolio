@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "@/i18n/navigation";
+import { usePathname } from "next/navigation";
+import { useLocale } from "next-intl";
 
 type Mark = { id: string; label: string };
 
 export function SectionRuler() {
   const pathname = usePathname();
+  const locale = useLocale();
   const [marks, setMarks] = useState<Mark[]>([]);
   const [active, setActive] = useState("");
 
@@ -37,7 +39,7 @@ export function SectionRuler() {
   if (marks.length < 3) return null;
   return (
     <nav
-      aria-label="Sekcije"
+      aria-label={locale === "en" ? "Sections" : "Sekcije"}
       className="fixed top-1/2 right-2 z-30 hidden -translate-y-1/2 2xl:block"
     >
       <ol className="flex flex-col items-end gap-4">
@@ -51,7 +53,7 @@ export function SectionRuler() {
                 className="group flex items-center gap-2 font-mono text-[10px] tracking-[0.06em] uppercase"
               >
                 <span
-                  className={`transition-opacity ${on ? "text-blue opacity-100" : "text-ink-3 opacity-0 group-hover:opacity-100"}`}
+                  className={`transition-opacity ${on ? "text-blue opacity-100" : "text-ink-3 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"}`}
                 >
                   {m.label}
                 </span>

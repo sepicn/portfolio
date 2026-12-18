@@ -1,3 +1,8 @@
+import {
+  BackToTopLink,
+  BelgradeClock,
+  ConsentSettingsButton,
+} from "@/components/interactive";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { serviceHref } from "@/i18n/paths";
@@ -5,9 +10,6 @@ import { services } from "@/content/data/services";
 import { pick } from "@/content/i18n";
 import { siteConfig } from "@/lib/site-config";
 import { cvPdf } from "@/lib/cv";
-import { BelgradeClock } from "./belgrade-clock";
-import { ConsentSettingsButton } from "./consent-banner";
-import { BackToTopLink } from "./back-to-top";
 
 export function SiteFooter({ consent }: { consent: boolean }) {
   const t = useTranslations("footer");

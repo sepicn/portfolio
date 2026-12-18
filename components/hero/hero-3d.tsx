@@ -22,7 +22,7 @@ export function Hero3D({ labels }: { labels: string[] }) {
       import("./blueprint-stack")
         .then(({ createStackScene }) => {
           if (disposed || !el.getContext) return;
-          const figure = el.parentElement!;
+          const figure = el.closest("figure")!;
           const scene = createStackScene(el, () => setReady(true), {
             auto: !wide,
             view: wide ? 11.5 : 8.6,

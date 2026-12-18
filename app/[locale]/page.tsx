@@ -1,3 +1,4 @@
+import { CountUp } from "@/components/interactive";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -14,7 +15,6 @@ import { Jobs } from "@/components/sections/jobs";
 import { SkillProof } from "@/components/sections/skill-proof";
 import { AboutMe } from "@/components/sections/about-me";
 import { ContactBlock } from "@/components/sections/contact-block";
-import { CountUp } from "@/components/motion/count-up";
 import { HorizontalPin } from "@/components/motion/horizontal-pin";
 import {
   businessJsonLd,

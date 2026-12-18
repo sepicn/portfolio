@@ -1,3 +1,4 @@
+import { ContactForm, RevealContact } from "@/components/interactive";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
@@ -5,8 +6,6 @@ import { profile } from "@/content/data/profile";
 import { encodeContact } from "@/lib/obfuscate";
 import { siteConfig } from "@/lib/site-config";
 import { cvPdf } from "@/lib/cv";
-import { RevealContact } from "@/components/reveal-contact";
-import { ContactForm } from "@/components/contact-form";
 import { PageHead } from "@/components/sections/page-head";
 import {
   breadcrumbJsonLd,

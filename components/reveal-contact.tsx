@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { measure } from "@/lib/analytics";
 
@@ -29,6 +29,11 @@ export function RevealContact({
   const [value, setValue] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
+  const link = useRef<HTMLAnchorElement>(null);
+  useEffect(() => {
+    if (value) link.current?.focus();
+  }, [value]);
+
   const copy = async () => {
     if (!value) return;
     await navigator.clipboard.writeText(value).catch(() => {});
@@ -51,6 +56,7 @@ export function RevealContact({
     ) : (
       <span className="flex min-w-0 items-center gap-3">
         <a
+          ref={link}
           href={hrefFor(kind, value)}
           onClick={() => measure({ name: "contact_click", method: kind })}
           target={kind === "whatsapp" ? "_blank" : undefined}

@@ -7,6 +7,7 @@ let active: {
 } | null = null;
 
 export function scrollPageToTop() {
+  document.querySelector<HTMLElement>("header a")?.focus({ preventScroll: true });
   if (active) active.scrollTo(0, { duration: 1.4 });
   else window.scrollTo({ top: 0, behavior: "auto" });
 }

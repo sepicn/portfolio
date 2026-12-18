@@ -389,6 +389,7 @@
 }
 
 .hpin-track {
+  position: relative;
   display: flex;
 }
 
@@ -428,4 +429,12 @@
       scale(calc(0.75 + var(--v, 1) * 0.25));
     transition: transform 0.15s linear;
   }
+}
+
+html[data-menu="open"] {
+  overflow: hidden;
+}
+.dark-sheet :focus-visible,
+[data-mobile-nav] :focus-visible {
+  outline-color: var(--color-paper);
 }

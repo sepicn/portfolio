@@ -1,18 +1,21 @@
+import {
+  Analytics,
+  ConsentBanner,
+  SectionRuler,
+  SmoothScroll,
+} from "@/components/interactive";
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { MobileBar } from "@/components/mobile-bar";
 import { SkipLink } from "@/components/skip-link";
-import { SmoothScroll } from "@/components/smooth-scroll";
-import { SectionRuler } from "@/components/motion/section-ruler";
-import { Analytics } from "@/components/analytics";
 import { gtmId } from "@/lib/analytics";
-import { ConsentBanner } from "@/components/consent-banner";
 import { siteConfig } from "@/lib/site-config";
 import { pageMetadata } from "@/lib/seo";
 import "../globals.css";
@@ -86,18 +89,27 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <html lang={locale} className={`${plexSans.variable} ${plexMono.variable}`}>
-      <body className="flex min-h-dvh flex-col">
+      <body
+        className="flex min-h-dvh flex-col"
+        data-messages={
+          process.env.NEXT_PUBLIC_GITHUB_PAGES === "true"
+            ? JSON.stringify(clientMessages)
+            : undefined
+        }
+      >
         <NextIntlClientProvider messages={clientMessages}>
+          <SkipLink />
           <SmoothScroll />
           <SectionRuler />
-          <SkipLink />
           <SiteHeader />
-          <main id="content" className="flex-1">
+          <main id="content" tabIndex={-1} className="flex-1">
             {children}
           </main>
           <SiteFooter consent={Boolean(gtmId)} />
           <MobileBar />
-          {gtmId ? <ConsentBanner /> : null}
+          {gtmId ? (
+            <ConsentBanner privacy={getPathname({ locale, href: "/privacy" }) + "/"} />
+          ) : null}
         </NextIntlClientProvider>
         <Analytics />
       </body>

@@ -1,10 +1,10 @@
+import { Hero3D } from "@/components/interactive";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { home } from "@/content/data/home";
 import { pick, pickList } from "@/content/i18n";
 import { profile } from "@/content/data/profile";
 import { cvPdf } from "@/lib/cv";
-import { Hero3D } from "@/components/hero/hero-3d";
 
 export function Hero({ locale }: { locale: string }) {
   return (

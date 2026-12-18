@@ -65,6 +65,8 @@ test("skip link is the first focusable element", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");
   await expect(page.locator(":focus")).toHaveAttribute("href", "#content");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main")).toBeFocused();
 });
 
 test("sitemap and robots exist", async ({ request }) => {
@@ -87,8 +89,13 @@ test("consent banner stores the choice and the footer reopens it", async ({ page
 
   await page.reload();
   await expect(banner).toBeHidden();
-  await page.getByRole("button", { name: "Podešavanja kolačića" }).click();
+  const settings = page.getByRole("button", { name: "Podešavanja kolačića" });
+  await settings.focus();
+  await page.keyboard.press("Enter");
   await expect(banner).toBeVisible();
+  await expect(banner).toBeFocused();
+  await banner.getByRole("button", { name: "Odbij" }).click();
+  await expect(settings).toBeFocused();
 });
 
 test("every page has its own Open Graph image", async ({ page }) => {
@@ -141,6 +148,36 @@ test("mobile menu hides the consent banner until it closes", async ({ page }) =>
   await expect(banner).toBeVisible();
   await menuButton.click();
   await expect(banner).toBeHidden();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("link").first()).toBeFocused();
+  await expect(menuButton).toHaveAttribute("aria-expanded", "true");
   await page.keyboard.press("Escape");
   await expect(banner).toBeVisible();
+  await expect(menuButton).toBeFocused();
+  await expect(menuButton).toHaveAttribute("aria-expanded", "false");
+});
+
+test("keyboard filters projects and moves focus to a revealed contact", async ({
+  page,
+}) => {
+  await page.goto("/projekti");
+  await page.getByRole("button", { name: "Odbij" }).click();
+  const filters = page.locator("[data-filter]");
+  for (const button of await filters.all()) {
+    const group = await button.getAttribute("data-filter");
+    await button.focus();
+    await page.keyboard.press("Space");
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    const shown = page.locator("[data-group]:visible");
+    await expect(shown.first()).toBeVisible();
+    if (group !== "all")
+      await expect(
+        page.locator(`[data-group]:not([data-group="${group}"]):visible`),
+      ).toHaveCount(0);
+  }
+  await page.goto("/kontakt");
+  const email = page.getByRole("button", { name: "Prikaži mejl" });
+  await email.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator('main a[href^="mailto:"]')).toBeFocused();
 });

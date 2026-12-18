@@ -1,3 +1,4 @@
+import { ReadProgress } from "@/components/interactive";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -11,7 +12,6 @@ import { siteConfig } from "@/lib/site-config";
 import { pageMetadata } from "@/lib/seo";
 import { PostMeta } from "@/components/blog/post-meta";
 import { ArticleBody, layoutBySlug, toSections } from "@/components/blog/layouts";
-import { ReadProgress } from "@/components/blog/read-progress";
 import {
   absoluteUrl,
   breadcrumbJsonLd,

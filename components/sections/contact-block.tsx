@@ -1,8 +1,8 @@
+import { ContactForm } from "@/components/interactive";
 import { home } from "@/content/data/home";
 import { pick } from "@/content/i18n";
 import { encodeContact } from "@/lib/obfuscate";
 import { siteConfig } from "@/lib/site-config";
-import { ContactForm } from "@/components/contact-form";
 
 export function ContactBlock({
   locale,
