@@ -54,6 +54,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
+    unoptimized: process.env.NEXT_PUBLIC_GITHUB_PAGES === "true",
     formats: ["image/avif", "image/webp"],
   },
   async headers() {

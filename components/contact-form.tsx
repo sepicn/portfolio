@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { RevealContact } from "./reveal-contact";
+import { contactEndpoint } from "@/lib/contact-endpoint";
 
 type Status = "idle" | "sending" | "sent" | "error" | "unavailable";
 type Topic = "job" | "project" | "marketing";
@@ -19,7 +20,7 @@ export function ContactForm({ encodedEmail }: { encodedEmail: string }) {
     const data = Object.fromEntries(new FormData(form).entries());
     setStatus("sending");
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(contactEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, topic, locale }),
@@ -41,7 +42,7 @@ export function ContactForm({ encodedEmail }: { encodedEmail: string }) {
   return (
     <form
       method="post"
-      action="/api/contact"
+      action={contactEndpoint}
       onSubmit={onSubmit}
       className="flex flex-col"
     >

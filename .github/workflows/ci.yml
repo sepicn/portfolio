@@ -4,8 +4,9 @@ on:
   push:
     branches: ["main"]
   pull_request:
+  workflow_dispatch:
 
-# Read-only token: nothing in CI needs to write to the repo.
+# Only the deployment job can publish to Pages.
 permissions:
   contents: read
 
@@ -29,6 +30,28 @@ jobs:
       - run: npm run format:check
       - run: npm test
       - run: npm run build
+        env:
+          NEXT_PUBLIC_GITHUB_PAGES: "true"
+          NEXT_PUBLIC_SITE_URL: https://sepic.me
+      - run: node scripts/pages.mjs
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: .next/pages-site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [quality, e2e]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
 
   e2e:
     name: Playwright and axe

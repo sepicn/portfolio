@@ -5,7 +5,19 @@ Serbian is the default language at `/`, English lives under `/en`.
 
 ## Stack
 
-Next.js 16 (App Router), TypeScript, Tailwind CSS 4, next-intl. The 3D room on the home page is modelled in Blender and rendered with React Three Fiber. Hosted on Vercel.
+Next.js 16 (App Router), TypeScript, Tailwind CSS 4, next-intl and Three.js.
+
+## Hosting
+
+GitHub Pages serves the bilingual site at `https://sepic.me`. The CI workflow builds
+`main` with `NEXT_PUBLIC_GITHUB_PAGES=true` and `NEXT_PUBLIC_SITE_URL=https://sepic.me`.
+After `npm run build`, run `node scripts/pages.mjs` to assemble the static site in
+`.next/pages-site`. Serve that directory at the root of a static web server to test it.
+The script uses each prerendered page's canonical URL to preserve the localized routes.
+
+Vercel still builds the standard Next.js app from the same branch. Its production
+endpoint handles form submissions from Pages. Keep the mail credentials on Vercel.
+If either domain changes, update `lib/contact-endpoint.ts` and the Pages build settings.
 
 ## Commands
 

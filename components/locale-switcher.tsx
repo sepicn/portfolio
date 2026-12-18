@@ -3,11 +3,13 @@
 import { useParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, type AppHref } from "@/i18n/navigation";
-import { translateRouteParam } from "@/i18n/paths";
+import { matchRoute, translateRouteParam } from "@/i18n/paths";
 
 export function LocaleSwitcher({ className = "" }: { className?: string }) {
   const locale = useLocale();
-  const pathname = usePathname();
+  const path = usePathname();
+  // Prerendering can expose the concrete internal route before next-intl rewrites it.
+  const pathname = matchRoute(path)?.pathname ?? path;
   const params = useParams();
   const t = useTranslations("nav");
   const target = locale === "sr" ? "en" : "sr";

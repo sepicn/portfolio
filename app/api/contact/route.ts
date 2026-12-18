@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
 import { siteConfig } from "@/lib/site-config";
+import { apiOrigin, pagesOrigin } from "@/lib/contact-endpoint";
 
 const MAX_BODY_BYTES = 16 * 1024;
 
@@ -42,14 +43,24 @@ function clientIp(request: Request) {
   );
 }
 
-function sameOrigin(request: Request) {
-  const origin = request.headers.get("origin");
-  if (!origin) return false;
-  try {
-    return new URL(origin).host === new URL(request.url).host;
-  } catch {
-    return false;
-  }
+function fromPages(request: Request) {
+  return (
+    request.headers.get("origin") === pagesOrigin &&
+    new URL(request.url).origin === apiOrigin
+  );
+}
+
+export function OPTIONS(request: Request) {
+  if (!fromPages(request)) return new Response(null, { status: 403 });
+  return new Response(null, {
+    status: 204,
+    headers: {
+      "Access-Control-Allow-Origin": pagesOrigin,
+      "Access-Control-Allow-Methods": "POST",
+      "Access-Control-Allow-Headers": "Content-Type",
+      Vary: "Origin",
+    },
+  });
 }
 
 const oneLine = (value: string) => value.replace(/[\r\n\t]+/g, " ");
@@ -67,14 +78,15 @@ const NO_JS_TEXT = {
   },
 };
 
-function noJsPage(locale: "sr" | "en", ok: boolean, status: number) {
+function noJsPage(locale: "sr" | "en", ok: boolean, status: number, home: string) {
   const t = NO_JS_TEXT[locale];
   const link = (href: string, text: string) =>
     `<a style="color:#00e5ff" href="${href}">${text}</a>`;
   const mail = ok
     ? ""
     : `${link(`mailto:${siteConfig.email}`, siteConfig.email)}<br><br>`;
-  const html = `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${siteConfig.name}</title></head><body style="background:#f3f5fa;color:#1c2340;font:18px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;padding:1rem;text-align:center"><div><p>${ok ? t.ok : t.fail}</p><p>${mail}${link(locale === "en" ? "/en" : "/", t.back)}</p></div></body></html>`;
+  const back = home + (locale === "en" ? "/en" : "/");
+  const html = `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${siteConfig.name}</title></head><body style="background:#f3f5fa;color:#1c2340;font:18px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;padding:1rem;text-align:center"><div><p>${ok ? t.ok : t.fail}</p><p>${mail}${link(back, t.back)}</p></div></body></html>`;
   return new NextResponse(html, {
     status,
     headers: { "content-type": "text/html; charset=utf-8" },
@@ -82,9 +94,19 @@ function noJsPage(locale: "sr" | "en", ok: boolean, status: number) {
 }
 
 export async function POST(request: Request) {
-  if (!sameOrigin(request)) {
+  const pages = fromPages(request);
+  if (!pages && request.headers.get("origin") !== new URL(request.url).origin) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
+  const response = await handleContact(request, pages ? pagesOrigin : "");
+  if (pages) {
+    response.headers.set("Access-Control-Allow-Origin", pagesOrigin);
+    response.headers.append("Vary", "Origin");
+  }
+  return response;
+}
+
+async function handleContact(request: Request, home: string) {
   const type = request.headers.get("content-type") ?? "";
   const isForm = type.includes("application/x-www-form-urlencoded");
   if (!isForm && !type.includes("application/json")) {
@@ -93,7 +115,7 @@ export async function POST(request: Request) {
   let pageLocale: "sr" | "en" = "sr";
   const fail = (error: string, status: number) =>
     isForm
-      ? noJsPage(pageLocale, false, status)
+      ? noJsPage(pageLocale, false, status, home)
       : NextResponse.json({ error }, { status });
 
   const declared = Number(request.headers.get("content-length") ?? 0);
@@ -122,7 +144,7 @@ export async function POST(request: Request) {
   if (!parsed.success) return fail("invalid", 400);
   const { name, email, message, locale, company, topic } = parsed.data;
   const done = () =>
-    isForm ? noJsPage(locale, true, 200) : NextResponse.json({ ok: true });
+    isForm ? noJsPage(locale, true, 200, home) : NextResponse.json({ ok: true });
   if (company) return done();
 
   const resend = new Resend(apiKey);
