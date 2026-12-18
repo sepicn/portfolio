@@ -113,7 +113,7 @@ function Hero({
         height={893}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
-        sizes="(min-width: 1024px) 80vw, 100vw"
+        sizes="(min-width: 1440px) 1152px, (min-width: 1024px) 80vw, calc(100vw - 34px)"
         className="h-auto w-full"
       />
     </figure>

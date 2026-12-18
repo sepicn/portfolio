@@ -97,8 +97,10 @@ export default async function ContactPage({ params }: Props) {
             aria-label={locale === "en" ? "Download CV (PDF)" : "Preuzmi CV (PDF)"}
             className="flex min-h-[68px] items-center justify-between gap-4 border-b border-rule py-3 hover:text-blue"
           >
-            <span className="label">CV</span>
-            <span className="text-[18px] font-medium">PDF ↓</span>
+            <span className="label">{locale === "en" ? "Download" : "Preuzmi"}</span>{" "}
+            <span className="text-[18px] font-medium">
+              CV (PDF) <span aria-hidden="true">↓</span>
+            </span>
           </a>
           <h2 className="mt-10 text-[24px] tracking-[-0.02em]">{t("areaTitle")}</h2>
           <p className="mt-3 max-w-[52ch] text-[16px] leading-[1.6] text-ink-2">

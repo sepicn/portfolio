@@ -60,7 +60,10 @@ const nextConfig: NextConfig = {
       ? {
           loader: "custom" as const,
           loaderFile: "./lib/pages-image.ts",
-          deviceSizes: [360, 480, 512, 640, 768, 960, 1200, 1440, 1600],
+          deviceSizes: [
+            360, 384, 448, 480, 512, 608, 640, 672, 736, 768, 864, 960, 1080, 1200, 1440,
+            1600,
+          ],
           imageSizes: [72, 96, 128, 160, 192, 256, 288, 320],
         }
       : {}),

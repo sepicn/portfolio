@@ -71,7 +71,7 @@ export function ProjectSheets({
                     fill
                     loading={i === 0 ? "eager" : "lazy"}
                     fetchPriority={i === 0 ? "high" : "auto"}
-                    sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 100vw"
+                    sizes="(min-width: 1440px) 436px, (min-width: 1280px) calc(31.33vw - 16px), (min-width: 640px) calc(47vw - 12px), calc(100vw - 34px)"
                     className="object-cover object-top grayscale transition-[filter] duration-500 group-hover:grayscale-0"
                   />
                 ) : null}

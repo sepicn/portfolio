@@ -15,7 +15,7 @@ export function AboutMe({ locale }: { locale: string }) {
           alt={profile.name}
           width={800}
           height={1000}
-          sizes="(min-width: 1024px) 40vw, 100vw"
+          sizes="(min-width: 1440px) 560px, (min-width: 1024px) 40vw, calc(100vw - 62px)"
           className="aspect-[4/5] w-full object-cover grayscale"
         />
         <figcaption className="absolute bottom-7 left-7 bg-bg px-2 py-1 font-mono text-[12px]">

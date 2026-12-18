@@ -205,7 +205,7 @@ export default async function ProjectPage({ params }: Props) {
               fill
               loading="eager"
               fetchPriority="high"
-              sizes="(min-width: 1024px) 48vw, 100vw"
+              sizes="(min-width: 1440px) 676px, (min-width: 1024px) 48vw, calc(100vw - 34px)"
               className="object-cover object-top opacity-95"
             />
           ) : (
@@ -262,7 +262,7 @@ export default async function ProjectPage({ params }: Props) {
                   alt={`${project.title}: ${t("screenshot")}`}
                   width={1600}
                   height={1000}
-                  sizes="(min-width: 1024px) 70vw, 100vw"
+                  sizes="(min-width: 1440px) 1008px, (min-width: 1024px) 70vw, calc(100vw - 54px)"
                   className="img-load h-auto w-full"
                 />
               </figure>

@@ -86,7 +86,7 @@ export default async function BlogPage({ params }: Props) {
             alt=""
             loading="eager"
             fetchPriority="high"
-            sizes="(min-width: 1024px) 55vw, 100vw"
+            sizes="(min-width: 1440px) 736px, (min-width: 1024px) 51.3vw, calc(100vw - 34px)"
             className="object-cover"
           />
         </div>
@@ -126,7 +126,7 @@ export default async function BlogPage({ params }: Props) {
                   src={`/images/blog/${p.slug.sr}.webp`}
                   fill
                   alt=""
-                  sizes="(min-width: 768px) 50vw, 100vw"
+                  sizes="(min-width: 1440px) 676px, (min-width: 768px) 47vw, calc(100vw - 34px)"
                   className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
                 />
               </div>
