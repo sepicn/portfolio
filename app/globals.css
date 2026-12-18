@@ -438,3 +438,21 @@ html[data-menu="open"] {
 [data-mobile-nav] :focus-visible {
   outline-color: var(--color-paper);
 }
+
+/* Reserve the off-screen sections on the long mobile landing page. Desktop
+   scroll effects depend on their complete layout. */
+@media screen and (max-width: 1023px) {
+  main:has(> #projekti) section[data-ruler] {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 900px;
+  }
+  main:has(> #projekti) #put {
+    contain-intrinsic-block-size: auto 1850px;
+  }
+  main:has(> #projekti) #vestine {
+    contain-intrinsic-block-size: auto 1400px;
+  }
+  main:has(> #projekti) #kontakt {
+    contain-intrinsic-block-size: auto 1150px;
+  }
+}

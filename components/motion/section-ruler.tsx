@@ -18,8 +18,10 @@ export function SectionRuler() {
     setMarks(nodes.map((n) => ({ id: n.id, label: n.dataset.ruler ?? "" })));
     if (!nodes.length) return;
     let frame = 0;
+    const visible = window.matchMedia("(min-width: 96rem)");
     const update = () => {
       frame = 0;
+      if (!visible.matches) return;
       const line = window.innerHeight * 0.4;
       let current = "";
       for (const n of nodes) if (n.getBoundingClientRect().top <= line) current = n.id;
@@ -28,9 +30,11 @@ export function SectionRuler() {
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    visible.addEventListener("change", onScroll);
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
+      visible.removeEventListener("change", onScroll);
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };

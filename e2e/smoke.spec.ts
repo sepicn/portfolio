@@ -142,7 +142,8 @@ test("structured data: home graph and case study breadcrumbs", async ({ request 
 
 test("mobile menu hides the consent banner until it closes", async ({ page }) => {
   await page.goto("/o-meni");
-  const menuButton = page.getByRole("button", { name: "Meni" });
+  const menuButton = page.locator('button[aria-controls="mobile-menu"]');
+  await expect(menuButton).toHaveText("Meni");
   test.skip(!(await menuButton.isVisible()), "the menu bar only exists on phones");
   const banner = page.getByRole("region", { name: /kolačić/i });
   await expect(banner).toBeVisible();
