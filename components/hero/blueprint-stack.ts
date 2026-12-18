@@ -219,10 +219,10 @@ export function createStackScene(
   let frame = 0;
   let running = false;
   let first = true;
-  const clock = new THREE.Clock();
+  const clock = new THREE.Timer();
 
   function layout() {
-    const t = clock.elapsedTime;
+    const t = clock.getElapsed();
     const p = ease(progress);
     const gap = BASE_GAP + p * 0.9;
     layers.forEach((layer, i) => {
@@ -264,6 +264,7 @@ export function createStackScene(
 
   function tick() {
     frame = requestAnimationFrame(tick);
+    clock.update();
     rotX += (targetX - rotX) * 0.06;
     rotY += (targetY - rotY) * 0.06;
     layout();
@@ -291,16 +292,16 @@ export function createStackScene(
     start() {
       if (running) return;
       running = true;
-      clock.start();
+      clock.reset();
       tick();
     },
     stop() {
       running = false;
       cancelAnimationFrame(frame);
-      clock.stop();
     },
     dispose() {
       cancelAnimationFrame(frame);
+      clock.dispose();
       disposables.forEach((d) => d.dispose());
       renderer.dispose();
     },

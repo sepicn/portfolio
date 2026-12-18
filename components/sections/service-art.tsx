@@ -29,8 +29,9 @@ export function ServiceArt({
         src={art[id]}
         alt=""
         fill
-        priority={priority}
-        sizes={`${size * 2}px`}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        sizes={`${id === "meta-ads" ? Math.ceil(size * (343 / 821)) : size}px`}
         className={`object-contain ${dark ? "brightness-[1.15] hue-rotate-180 invert" : ""}`}
       />
     </div>

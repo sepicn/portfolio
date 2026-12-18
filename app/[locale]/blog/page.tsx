@@ -84,7 +84,8 @@ export default async function BlogPage({ params }: Props) {
             src={`/images/blog/${lead.slug.sr}.webp`}
             fill
             alt=""
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="(min-width: 1024px) 55vw, 100vw"
             className="object-cover"
           />

@@ -47,7 +47,7 @@ export function MobileBar() {
           <div className="mt-6 flex items-center justify-between font-mono text-[13px] uppercase">
             <LocaleSwitcher className="flex text-paper" />
             <Link href="/cv" onClick={() => setOpen(false)} className="text-paper/80">
-              CV
+              {t("cvOnline")}
             </Link>
           </div>
         </div>
@@ -65,8 +65,14 @@ export function MobileBar() {
         >
           {open ? t("closeMenu") : t("menuShort")}
         </button>
-        <a href={cvPdf(locale)} className={cell}>
-          CV
+        <a
+          href={cvPdf(locale)}
+          id="cv-pdf-mobile"
+          download
+          aria-label={t("cvPdfLabel")}
+          className={cell}
+        >
+          CV (PDF)
         </a>
         <Link
           href="/contact"

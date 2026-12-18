@@ -23,7 +23,9 @@
     "menu": "Menu",
     "menuShort": "Menu",
     "write": "Write me",
-    "cvDownload": "CV ↓"
+    "cvDownload": "CV (PDF) ↓",
+    "cvOnline": "Read CV online",
+    "cvPdfLabel": "Download CV (PDF)"
   },
   "footer": {
     "privacy": "Privacy",
@@ -233,7 +235,7 @@
   "consent": {
     "label": "Cookie consent",
     "eyebrow": "Cookies",
-    "text": "With your permission I use Google Analytics and Google Ads measurement to see where visitors come from. Without it, none of that is stored.",
+    "text": "With your permission, I use Google Analytics to measure visits, clicks and CV downloads. You can decline analytics.",
     "more": "Details",
     "accept": "Allow",
     "decline": "Decline"
@@ -243,8 +245,8 @@
     "intro": "What this site collects, why, and how to change it. Short, no legalese.",
     "sections": [
       {
-        "h": "Analytics and ads",
-        "p": "Google Tag Manager loads Google Analytics 4 and Google Ads conversion measurement. Until you click Allow, Google only receives anonymous cookieless signals (Consent Mode v2). Once you allow it, cookies record which pages you open and where you came from, so I can tell which campaigns work."
+        "h": "Analytics",
+        "p": "Google Tag Manager loads Google Analytics 4 only after you select Allow. I measure traffic sources, page views, link and contact clicks, CV downloads and successful enquiries. I do not send the contents of the contact form to Analytics."
       },
       {
         "h": "Contact form",
@@ -252,16 +254,16 @@
       },
       {
         "h": "What your browser keeps",
-        "p": "Only your cookie choice (localStorage, key sepic-consent)."
+        "p": "Your browser saves your choice in local storage (sepic-consent). With permission, Google Analytics uses cookies to measure visits. The tab briefly remembers the internal link you clicked to count the visit when the page opens."
       },
       {
         "h": "Changing your choice",
         "p": "The Cookie settings button in every page footer reopens the choice. To have form data deleted, write to me through the contact page."
       }
     ],
-    "updated": "Last updated: September 2026.",
+    "updated": "Last updated in December 2026.",
     "metaTitle": "Privacy policy",
-    "metaDescription": "What sepic.me collects (Google Analytics and Google Ads only with consent, the contact form through Resend) and how to change your cookie choice."
+    "metaDescription": "How sepic.me uses Google Analytics with permission, processes the contact form through Resend and lets you change your cookie preferences."
   },
   "blog": {
     "metaTitle": "Blog: websites, Google Ads and SEO from real work",

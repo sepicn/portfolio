@@ -99,6 +99,7 @@ export default async function CvPage({ params }: Props) {
         <div className="flex flex-col gap-2 sm:flex-row">
           <a
             href={en ? "/cv/Nikola_Sepic_CV_EN.pdf" : "/cv/Nikola_Sepic_CV.pdf"}
+            id="cv-pdf-page"
             download
             className="btn btn-primary"
           >
@@ -106,6 +107,7 @@ export default async function CvPage({ params }: Props) {
           </a>
           <a
             href={en ? "/cv/Nikola_Sepic_CV_EN.docx" : "/cv/Nikola_Sepic_CV.docx"}
+            id="cv-docx-page"
             download
             className="btn btn-ghost"
           >

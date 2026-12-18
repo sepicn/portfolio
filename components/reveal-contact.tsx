@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { measure } from "@/lib/analytics";
 
 type Kind = "email" | "phone" | "whatsapp";
 
@@ -39,7 +40,10 @@ export function RevealContact({
     value === null ? (
       <button
         type="button"
-        onClick={() => setValue(decode(encoded))}
+        onClick={() => {
+          setValue(decode(encoded));
+          measure({ name: "contact_reveal", method: kind });
+        }}
         className="min-h-11 border border-ink bg-paper px-4 font-mono text-[13px] transition-colors hover:bg-ink hover:text-paper"
       >
         {t(kind)}
@@ -48,6 +52,7 @@ export function RevealContact({
       <span className="flex min-w-0 items-center gap-3">
         <a
           href={hrefFor(kind, value)}
+          onClick={() => measure({ name: "contact_click", method: kind })}
           target={kind === "whatsapp" ? "_blank" : undefined}
           rel="noopener"
           className="truncate text-[18px] font-medium underline-offset-4 hover:text-blue hover:underline"

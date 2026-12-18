@@ -210,21 +210,18 @@
 
 @keyframes reveal-up {
   from {
-    opacity: 0;
     transform: translateY(32px);
   }
 }
 
 @keyframes reveal-left {
   from {
-    opacity: 0;
     transform: translateX(-48px);
   }
 }
 
 @keyframes reveal-tilt {
   from {
-    opacity: 0;
     transform: translateY(48px) rotate(-6deg) scale(0.92);
   }
 }
@@ -237,8 +234,7 @@
 
   .hero-title .hero-new {
     display: inline-block;
-    clip-path: inset(0 100% 0 0);
-    animation: wipe-in 0.8s var(--ease-out-expo) 0.95s forwards;
+    animation: word-in 0.65s var(--ease-out-expo) 0.65s both;
   }
 
   .hero-art {
@@ -252,9 +248,9 @@
   }
 }
 
-@keyframes wipe-in {
-  to {
-    clip-path: inset(0 -4% 0 0);
+@keyframes word-in {
+  from {
+    transform: translateX(-0.12em);
   }
 }
 
@@ -313,14 +309,10 @@
   .process-pin[data-pinned] .process-step {
     transition:
       transform 0.75s cubic-bezier(0.34, 1.4, 0.64, 1),
-      opacity 0.45s var(--ease-out-expo),
-      border-color 0.3s,
-      background-color 0.3s,
-      box-shadow 0.5s;
+      opacity 0.45s var(--ease-out-expo);
   }
 
   .process-pin[data-pinned] .process-step[data-state="past"] {
-    opacity: 0.55;
     transform: scale(0.94);
     padding-block: 10px;
   }
@@ -346,7 +338,6 @@
 
   .process-pin[data-pinned] .process-step[data-state="next"] {
     transform: translateX(70%) rotate(3deg);
-    opacity: 0.5;
   }
 
   .process-pin[data-pinned] .process-step[data-state="far"] {
@@ -364,28 +355,11 @@
 @layer components {
   .img-load {
     background-color: var(--color-bg);
-    background-image: linear-gradient(
-      100deg,
-      transparent 20%,
-      oklch(0.47 0.21 265 / 0.07) 40%,
-      transparent 60%
-    );
-    background-size: 220% 100%;
-    animation: shimmer 1.6s linear infinite;
   }
 
   .skeleton {
     background: oklch(0.47 0.21 265 / 0.08);
     animation: pulse-soft 1.4s ease-in-out infinite;
-  }
-}
-
-@keyframes shimmer {
-  from {
-    background-position: 120% 0;
-  }
-  to {
-    background-position: -120% 0;
   }
 }
 
@@ -444,7 +418,6 @@
   }
 
   .hpin[data-pinned] .hpin-item {
-    opacity: calc(0.55 + var(--v, 1) * 0.45);
     transform: perspective(1600px) rotateY(calc((1 - var(--v, 1)) * -8deg))
       scale(calc(0.94 + var(--v, 1) * 0.06));
     transform-origin: center;

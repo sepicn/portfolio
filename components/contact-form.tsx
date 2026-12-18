@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { RevealContact } from "./reveal-contact";
 import { contactEndpoint } from "@/lib/contact-endpoint";
+import { measure } from "@/lib/analytics";
 
 type Status = "idle" | "sending" | "sent" | "error" | "unavailable";
 type Topic = "job" | "project" | "marketing";
@@ -29,6 +30,7 @@ export function ContactForm({ encodedEmail }: { encodedEmail: string }) {
       if (!res.ok) return setStatus("error");
       form.reset();
       setStatus("sent");
+      measure({ name: "generate_lead", topic });
     } catch {
       setStatus("error");
     }

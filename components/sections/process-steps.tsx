@@ -44,7 +44,7 @@ export function ProcessSteps({ locale }: { locale: string }) {
                 height={a.h}
                 alt=""
                 data-art={i}
-                sizes="40vw"
+                sizes={`min(480px, 32vw, ${Math.round((52 * a.w) / a.h)}vh)`}
                 className="process-art absolute inset-[12%] m-auto max-h-[76%] max-w-[76%] object-contain"
               />
             ))}
@@ -79,7 +79,7 @@ export function ProcessSteps({ locale }: { locale: string }) {
                   width={processArt[i].w}
                   height={processArt[i].h}
                   alt=""
-                  sizes="60vw"
+                  sizes={`${Math.ceil((144 * processArt[i].w) / processArt[i].h)}px`}
                   className="col-span-2 mx-auto mt-2 max-h-36 w-auto lg:hidden"
                 />
               </li>

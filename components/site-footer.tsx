@@ -52,7 +52,7 @@ export function SiteFooter({ consent }: { consent: boolean }) {
               )}
               <li>
                 <Link href="/cv" className={li}>
-                  CV
+                  {nav("cvOnline")}
                 </Link>
               </li>
             </ul>
@@ -93,7 +93,13 @@ export function SiteFooter({ consent }: { consent: boolean }) {
                 </a>
               </li>
               <li>
-                <a href={cvPdf(locale)} className={li}>
+                <a
+                  href={cvPdf(locale)}
+                  id="cv-pdf-footer"
+                  download
+                  aria-label={nav("cvPdfLabel")}
+                  className={li}
+                >
                   {t("cvPdf")} ↓
                 </a>
               </li>

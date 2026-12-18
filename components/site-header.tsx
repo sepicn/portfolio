@@ -22,6 +22,9 @@ export function SiteHeader() {
         <LocaleSwitcher className="hidden border-l border-ink px-[18px] lg:flex" />
         <a
           href={cvPdf(locale)}
+          id="cv-pdf-header"
+          download
+          aria-label={t("cvPdfLabel")}
           className="flex items-center gap-2 border-l border-ink bg-ink px-[18px] py-3.5 text-paper transition-colors hover:bg-blue"
         >
           {t("cvDownload")}

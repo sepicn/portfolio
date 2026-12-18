@@ -36,8 +36,9 @@ export function ProjectFeature({
             src={project.image}
             alt={`${project.title}, ${pick(project.tagline, locale)}`}
             fill
-            priority={priority}
-            sizes="(min-width: 1024px) 55vw, 100vw"
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
+            sizes="(min-width: 1440px) 710px, (min-width: 1024px) 48vw, 90vw"
             className="object-cover object-top"
           />
         ) : (

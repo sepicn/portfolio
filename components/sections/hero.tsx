@@ -27,7 +27,8 @@ export function Hero({ locale }: { locale: string }) {
               alt=""
               width={144}
               height={144}
-              priority
+              loading="eager"
+              sizes="(min-width: 1024px) 72px, 56px"
               className="size-14 border border-ink object-cover grayscale lg:size-[72px]"
             />
             <p className="text-[16px] leading-[1.55] text-ink-2 lg:text-[17px]">
@@ -41,6 +42,9 @@ export function Hero({ locale }: { locale: string }) {
           </Link>
           <a
             href={cvPdf(locale)}
+            id="cv-pdf-hero"
+            download
+            aria-label={locale === "en" ? "Download CV (PDF)" : "Preuzmi CV (PDF)"}
             className="btn btn-ghost border-t-0 lg:border-t lg:border-l-0"
           >
             {pick(home.ctaCv, locale)}
@@ -60,8 +64,9 @@ export function Hero({ locale }: { locale: string }) {
           width={locale === "en" ? 623 : 586}
           height={802}
           alt=""
-          priority
-          sizes="(min-width: 1024px) 38vw, 240px"
+          loading="eager"
+          fetchPriority="high"
+          sizes={`(min-width: 1440px) 590px, (min-width: 1024px) 42vw, ${locale === "en" ? 286 : 269}px`}
           className="hero-poster absolute top-1/2 left-1/2 h-auto max-h-[92%] w-auto max-w-[92%] -translate-x-1/2 -translate-y-1/2 object-contain transition-opacity duration-700"
         />
         <Hero3D labels={pickList(home.stackLabels, locale)} />

@@ -1,114 +1,114 @@
 {
   "/": {
-    "hash": "697e993351d32461",
-    "date": "2026-10-21"
+    "hash": "297bad77584a7442",
+    "date": "2026-12-18"
   },
   "/projects": {
-    "hash": "a2d4a6d2626ac7e1",
-    "date": "2026-10-21"
+    "hash": "9668d0d01850aad0",
+    "date": "2026-12-18"
   },
   "/services": {
     "hash": "9dd52b0cc92629f2",
     "date": "2026-10-21"
   },
   "/services/web": {
-    "hash": "a5798eee0039d0a2",
-    "date": "2026-10-21"
+    "hash": "b59d9e3a35163313",
+    "date": "2026-12-18"
   },
   "/services/google-ads": {
-    "hash": "a5798eee0039d0a2",
-    "date": "2026-10-21"
+    "hash": "b59d9e3a35163313",
+    "date": "2026-12-18"
   },
   "/services/meta-ads": {
-    "hash": "a5798eee0039d0a2",
-    "date": "2026-10-21"
+    "hash": "b59d9e3a35163313",
+    "date": "2026-12-18"
   },
   "/services/seo": {
-    "hash": "a5798eee0039d0a2",
-    "date": "2026-10-21"
+    "hash": "b59d9e3a35163313",
+    "date": "2026-12-18"
   },
   "/about": {
     "hash": "e186c1c249b43c9e",
     "date": "2026-10-21"
   },
   "/cv": {
-    "hash": "cdf698904c1d9859",
-    "date": "2026-10-21"
+    "hash": "93ff09dff551f1e2",
+    "date": "2026-12-18"
   },
   "/contact": {
-    "hash": "235c8ff69a45716d",
-    "date": "2026-10-21"
+    "hash": "1745d4ab04776278",
+    "date": "2026-12-18"
   },
   "/privacy": {
-    "hash": "24cf9935b844a90e",
-    "date": "2026-10-21"
+    "hash": "488f845dd66b3e7c",
+    "date": "2026-12-18"
   },
   "/blog": {
-    "hash": "02aad956b73335cb",
-    "date": "2026-10-21"
+    "hash": "0082123ca64c1808",
+    "date": "2026-12-18"
   },
   "/projects/medical-time": {
-    "hash": "2abf8daf8dd4fe40",
-    "date": "2026-10-21"
+    "hash": "f50d63d4b45dda80",
+    "date": "2026-12-18"
   },
   "/projects/kafe": {
-    "hash": "11936a2efc441925",
-    "date": "2026-10-21"
+    "hash": "befcef6f92cfbd67",
+    "date": "2026-12-18"
   },
   "/projects/makaze": {
-    "hash": "df16581b35a44756",
-    "date": "2026-10-21"
+    "hash": "07a7374d4d411eae",
+    "date": "2026-12-18"
   },
   "/projects/logistics-tms": {
-    "hash": "df25a6737b313a31",
-    "date": "2026-10-21"
+    "hash": "18000214eba98698",
+    "date": "2026-12-18"
   },
   "/projects/shipment-tracking": {
-    "hash": "4dea9997dce7dfc7",
-    "date": "2026-10-21"
+    "hash": "5f60a2ffd9830e7f",
+    "date": "2026-12-18"
   },
   "/projects/itexpert": {
-    "hash": "6928510c9b01883a",
-    "date": "2026-10-21"
+    "hash": "bae12b44ce649d95",
+    "date": "2026-12-18"
   },
   "/projects/prostor-izmedju": {
-    "hash": "2a07e8185dc7fc11",
-    "date": "2026-10-21"
+    "hash": "43f6f2d4f9c4bb06",
+    "date": "2026-12-18"
   },
   "/projects/mango": {
-    "hash": "ef841f9877edb797",
-    "date": "2026-10-21"
+    "hash": "6e6a4b4878648692",
+    "date": "2026-12-18"
   },
   "/projects/vuk-studio": {
-    "hash": "2f798d212ae8fa45",
-    "date": "2026-10-21"
+    "hash": "e815551e2e4d59d2",
+    "date": "2026-12-18"
   },
   "/projects/stanke-enterijer": {
-    "hash": "627a57c300276f9c",
-    "date": "2026-10-21"
+    "hash": "bbb432e132314a5f",
+    "date": "2026-12-18"
   },
   "/projects/nst-print-mill": {
-    "hash": "f277c0fa769fd6df",
-    "date": "2026-10-21"
+    "hash": "955a97c6c1fbea5c",
+    "date": "2026-12-18"
   },
   "/projects/olimp": {
-    "hash": "1cc8c774635ade94",
-    "date": "2026-10-21"
+    "hash": "f20eda7438cced89",
+    "date": "2026-12-18"
   },
   "/projects/job-application-tracker": {
-    "hash": "b1bf8adcb8a689a8",
-    "date": "2026-10-21"
+    "hash": "f19941c5f5527a68",
+    "date": "2026-12-18"
   },
   "/projects/gymai": {
-    "hash": "1a900e2570816de5",
-    "date": "2026-10-21"
+    "hash": "41be94cda7fe298c",
+    "date": "2026-12-18"
   },
   "/projects/launchhub": {
-    "hash": "fa26c027ba1771d3",
-    "date": "2026-10-21"
+    "hash": "3fe605fa51a16d6e",
+    "date": "2026-12-18"
   },
   "/projects/echo": {
-    "hash": "7762074d7eb48b6a",
-    "date": "2026-10-21"
+    "hash": "c120a904ea637963",
+    "date": "2026-12-18"
   }
 }

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { projectHref } from "@/i18n/paths";
+import { measure } from "@/lib/analytics";
 
 export type Sheet = {
   slug: string;
@@ -40,7 +41,10 @@ export function ProjectSheets({
               key={f.key}
               type="button"
               aria-pressed={filter === f.key}
-              onClick={() => setFilter(f.key)}
+              onClick={() => {
+                setFilter(f.key);
+                measure({ name: "project_filter", filter: f.key });
+              }}
               className="min-h-11 border border-rule bg-paper px-3.5 font-mono text-[13px] text-ink-2 transition-colors hover:border-blue aria-pressed:border-blue aria-pressed:bg-blue aria-pressed:text-paper"
             >
               {f.label} {count}
@@ -61,7 +65,8 @@ export function ProjectSheets({
                     src={s.image}
                     alt=""
                     fill
-                    priority={i < 3}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    fetchPriority={i === 0 ? "high" : "auto"}
                     sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 100vw"
                     className="object-cover object-top grayscale transition-[filter] duration-500 group-hover:grayscale-0"
                   />

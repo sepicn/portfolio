@@ -856,7 +856,7 @@ export const projects: Project[] = [
       en: "A 72-frame strip was 27,360 pixels wide, and WebP stops at 16,383. So it is laid out as a 12 by 6 grid. The model is cut in half, so the silhouette wandered by 36 pixels; a script now centres every frame.",
     },
     stack: ["Next.js", "TypeScript", "Tailwind", "Blender", "JSON-LD", "GitHub Pages"],
-    links: { live: "https://itimers.github.io/newsolutionsteam/" },
+    links: {},
     accent: "pink",
   },
   {
@@ -1166,7 +1166,6 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "Clerk", "Neon", "Drizzle", "Zod", "shadcn/ui"],
     links: {
       live: "https://launchhub-five.vercel.app",
-      repo: "https://github.com/sepicn/launchhub",
     },
     accent: "pink",
   },
@@ -1245,7 +1244,7 @@ export const projects: Project[] = [
       "TanStack Query",
       "Zod",
     ],
-    links: { repo: "https://github.com/sepicn/echo" },
+    links: {},
     accent: "violet",
   },
 ];

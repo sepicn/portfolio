@@ -111,7 +111,8 @@ function Hero({
         alt={alt}
         width={1600}
         height={893}
-        priority={priority}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
         sizes="(min-width: 1024px) 80vw, 100vw"
         className="h-auto w-full"
       />

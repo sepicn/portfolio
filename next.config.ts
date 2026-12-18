@@ -4,6 +4,7 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const isProd = process.env.NODE_ENV === "production";
+const pages = process.env.NEXT_PUBLIC_GITHUB_PAGES === "true";
 
 const google = [
   "https://www.googletagmanager.com",
@@ -52,9 +53,17 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  experimental: { inlineCss: pages },
   poweredByHeader: false,
   images: {
-    unoptimized: process.env.NEXT_PUBLIC_GITHUB_PAGES === "true",
+    ...(pages
+      ? {
+          loader: "custom" as const,
+          loaderFile: "./lib/pages-image.ts",
+          deviceSizes: [360, 480, 512, 640, 768, 960, 1200, 1440, 1600],
+          imageSizes: [72, 96, 128, 160, 192, 256, 288, 320],
+        }
+      : {}),
     formats: ["image/avif", "image/webp"],
   },
   async headers() {

@@ -93,6 +93,9 @@ export default async function ContactPage({ params }: Props) {
           ))}
           <a
             href={cvPdf(locale)}
+            id="cv-pdf-contact"
+            download
+            aria-label={locale === "en" ? "Download CV (PDF)" : "Preuzmi CV (PDF)"}
             className="flex min-h-[68px] items-center justify-between gap-4 border-b border-rule py-3 hover:text-blue"
           >
             <span className="label">CV</span>

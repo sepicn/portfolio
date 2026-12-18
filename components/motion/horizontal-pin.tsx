@@ -97,7 +97,13 @@ export function HorizontalPin({
     >
       <div className="hpin-sticky">
         {head}
-        <div ref={viewport} className="hpin-viewport">
+        <div
+          ref={viewport}
+          className="hpin-viewport"
+          tabIndex={0}
+          role="group"
+          aria-labelledby={labelledBy}
+        >
           <div ref={track} className={`hpin-track ${trackClassName}`}>
             {children}
           </div>

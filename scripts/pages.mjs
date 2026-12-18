@@ -7,6 +7,8 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
+import { createHash } from "node:crypto";
+import sharp from "sharp";
 
 // Package only public, prerendered responses. The server build (including the mail
 // route and locale proxy) remains available to Vercel and is never uploaded to Pages.
@@ -15,6 +17,75 @@ const out = ".next/pages-site";
 const origin = "https://sepic.me";
 const pages = new Map();
 const aliases = new Map();
+
+// Pages has no image server. Generate only widths used in the exported HTML.
+async function buildImages() {
+  const sizes = new Map();
+  for (const html of pages.values()) {
+    for (const [, width, path] of html.matchAll(
+      /\/sizes\/(\d+)(\/images\/[a-zA-Z0-9_\/-]+\.webp)/g,
+    )) {
+      if (!sizes.has(path)) sizes.set(path, new Set());
+      sizes.get(path).add(Number(width));
+    }
+  }
+  for (const [path, widths] of sizes) {
+    const original = readFileSync(join("public", path));
+    const { width: intrinsic } = await sharp(original).metadata();
+    await Promise.all(
+      [...widths].map(async (width) => {
+        const resized =
+          width < intrinsic
+            ? await sharp(original).resize({ width }).webp({ quality: 82 }).toBuffer()
+            : original;
+        write(
+          `sizes/${width}${path}`,
+          resized.length < original.length ? resized : original,
+        );
+      }),
+    );
+  }
+  console.log(`Generated responsive images for ${sizes.size} sources`);
+}
+
+// GitHub Pages serves static files without the Next server's response headers.
+// Only allow the specific inline bootstrap scripts emitted for this document.
+function protect(html) {
+  const hashes = new Set();
+  for (const [, attrs, body] of html.matchAll(
+    /<script\b([^>]*)>([\s\S]*?)<\/script>/gi,
+  )) {
+    if (!body || /\bsrc=|application\/ld\+json/i.test(attrs)) continue;
+    const hash = createHash("sha256")
+      .update(body.replace(/\r\n?/g, "\n"))
+      .digest("base64");
+    hashes.add(`'sha256-${hash}'`);
+  }
+  const analytics =
+    "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://www.googleadservices.com https://*.doubleclick.net";
+  const backend = "https://portfolio-peach-six-ro1gqs37i3.vercel.app/api/contact";
+  const policy = [
+    "default-src 'self'",
+    "base-uri 'none'",
+    "object-src 'none'",
+    `script-src 'self' https://www.googletagmanager.com ${[...hashes].join(" ")}`,
+    "script-src-attr 'none'",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self' data:",
+    `img-src 'self' data: blob: ${analytics}`,
+    `connect-src 'self' data: blob: ${backend} ${analytics}`,
+    "frame-src https://www.googletagmanager.com",
+    "worker-src 'self' blob:",
+    `form-action 'self' ${backend}`,
+    "upgrade-insecure-requests",
+  ].join("; ");
+  const start = /<head><meta charset="utf-8"\s*\/?>/i;
+  if (!start.test(html)) throw new Error("Missing charset in HTML head");
+  return html.replace(
+    start,
+    `$&<meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="strict-origin-when-cross-origin">`,
+  );
+}
 
 function write(file, body) {
   const dest = join(out, file);
@@ -33,7 +104,7 @@ function route(url) {
 mkdirSync(out);
 cpSync("public", out, { recursive: true });
 cpSync(".next/static", join(out, "_next/static"), { recursive: true });
-cpSync(join(app, "_not-found.html"), join(out, "404.html"));
+write("404.html", protect(readFileSync(join(app, "_not-found.html"), "utf8")));
 for (const file of [
   "favicon.ico",
   "icon.png",
@@ -63,7 +134,7 @@ for (const entry of readdirSync(app, { recursive: true })) {
   const path = route(canonical);
   if (pages.has(path)) throw new Error(`Duplicate page: ${path}`);
   pages.set(path, html);
-  write(join(path, "index.html"), html);
+  write(join(path, "index.html"), protect(html));
   if (file.startsWith("sr")) {
     const internal = file.slice(2, -5);
     aliases.set("/sr" + (path === "/" ? "" : path), path);
@@ -71,6 +142,7 @@ for (const entry of readdirSync(app, { recursive: true })) {
   }
 }
 
+await buildImages();
 const sitemap = readFileSync(join(out, "sitemap.xml"), "utf8");
 const expected = new Set();
 for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {

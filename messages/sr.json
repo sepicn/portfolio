@@ -23,7 +23,9 @@
     "menu": "Meni",
     "menuShort": "Meni",
     "write": "Pišite mi",
-    "cvDownload": "CV ↓"
+    "cvDownload": "CV (PDF) ↓",
+    "cvOnline": "Pročitaj CV",
+    "cvPdfLabel": "Preuzmi CV (PDF)"
   },
   "footer": {
     "privacy": "Privatnost",
@@ -233,7 +235,7 @@
   "consent": {
     "label": "Saglasnost za kolačiće",
     "eyebrow": "Kolačići",
-    "text": "Uz Vašu dozvolu koristim Google Analytics i Google Ads merenje da vidim odakle posetioci dolaze. Bez dozvole ništa od toga se ne pamti.",
+    "text": "Uz Vašu saglasnost koristim Google Analytics za merenje poseta, klikova i preuzimanja CV-a. Analitiku možete odbiti.",
     "more": "Detalji",
     "accept": "Dozvoli",
     "decline": "Odbij"
@@ -243,8 +245,8 @@
     "intro": "Šta ovaj sajt prikuplja, zašto, i kako to menjate. Kratko, bez pravničkog jezika.",
     "sections": [
       {
-        "h": "Analitika i oglasi",
-        "p": "Google Tag Manager učitava Google Analytics 4 i Google Ads merenje konverzija. Dok ne kliknete Dozvoli, Google dobija samo anonimne signale bez kolačića (Consent Mode v2). Kada dozvolite, kolačići beleže koje stranice otvarate i odakle ste došli, kako bih znao koje kampanje rade."
+        "h": "Analitika",
+        "p": "Tek kada izaberete Dozvoli, Google Tag Manager učitava Google Analytics 4. Merim odakle dolaze posete, koje stranice otvarate, klikove na linkove i kontakt dugmad, preuzimanja CV-a i uspešno slanje upita. Sadržaj kontakt forme ne šaljem u analitiku."
       },
       {
         "h": "Kontakt forma",
@@ -252,16 +254,16 @@
       },
       {
         "h": "Šta se čuva u Vašem pregledaču",
-        "p": "Samo Vaš izbor o kolačićima (localStorage, ključ sepic-consent)."
+        "p": "Pregledač pamti izbor u lokalnom skladištu (sepic-consent). Uz dozvolu, Google Analytics koristi kolačiće za merenje poseta. Kartica nakratko pamti izabrani interni link da bi se klik zabeležio kada se stranica otvori."
       },
       {
         "h": "Promena izbora",
         "p": "Dugme Podešavanja kolačića u podnožju svake stranice ponovo otvara izbor. Za brisanje podataka koje sam dobio preko forme pišite mi preko kontakt stranice."
       }
     ],
-    "updated": "Poslednja izmena: septembar 2026.",
+    "updated": "Poslednja izmena u decembru 2026.",
     "metaTitle": "Politika privatnosti",
-    "metaDescription": "Koje podatke sepic.me prikuplja (Google Analytics i Google Ads samo uz saglasnost, kontakt forma preko Resend-a) i kako menjate izbor o kolačićima."
+    "metaDescription": "Kako sepic.me koristi Google Analytics uz saglasnost, obrađuje kontakt formu preko servisa Resend i omogućava Vam da promenite izbor o kolačićima."
   },
   "blog": {
     "metaTitle": "Blog: sajtovi, Google Ads i SEO iz prakse",
