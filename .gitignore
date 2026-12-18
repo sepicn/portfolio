@@ -58,3 +58,4 @@ __pycache__/
 # design review screenshots
 /design/v3/build/
 /design/v3/shots/
+/public/altcha-worker.js

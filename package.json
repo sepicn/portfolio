@@ -4,8 +4,9 @@
   "private": true,
   "description": "Portfolio of Nikola Sepic, web developer and digital marketing specialist from Belgrade.",
   "scripts": {
+    "predev": "node scripts/captcha-worker.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/lastmod.mjs",
+    "prebuild": "node scripts/captcha-worker.mjs && node scripts/lastmod.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -23,6 +24,8 @@
     "lastmod": "node scripts/lastmod.mjs"
   },
   "dependencies": {
+    "altcha": "3.9.0",
+    "altcha-lib": "2.10.0",
     "lenis": "^1.3.26",
     "next": "16.3.6",
     "next-intl": "^4.14.7",

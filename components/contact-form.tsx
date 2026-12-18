@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type {} from "altcha/types/react";
 import { useLocale, useTranslations } from "next-intl";
 import { RevealContact } from "./reveal-contact";
 import { contactEndpoint } from "@/lib/contact-endpoint";
 import { measure } from "@/lib/analytics";
 
-type Status = "idle" | "sending" | "sent" | "error" | "unavailable";
+type Status = "idle" | "sending" | "sent" | "error" | "unavailable" | "captcha" | "limit";
 type Topic = "job" | "project" | "marketing";
 
 export function ContactForm({ encodedEmail }: { encodedEmail: string }) {
@@ -14,11 +15,42 @@ export function ContactForm({ encodedEmail }: { encodedEmail: string }) {
   const locale = useLocale();
   const [status, setStatus] = useState<Status>("idle");
   const [topic, setTopic] = useState<Topic>("job");
+  const slot = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const box = slot.current;
+    if (!box) return;
+    let disposed = false;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        import("./captcha")
+          .then(() => {
+            if (!disposed) setReady(true);
+          })
+          .catch(() => {
+            if (!disposed) setStatus("unavailable");
+          });
+      },
+      { rootMargin: "500px" },
+    );
+    observer.observe(box);
+    return () => {
+      disposed = true;
+      observer.disconnect();
+    };
+  }, []);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
+    if (status === "sending") return;
     const data = Object.fromEntries(new FormData(form).entries());
+    if (!data.altcha) {
+      setStatus("captcha");
+      return;
+    }
     setStatus("sending");
     try {
       const res = await fetch(contactEndpoint, {
@@ -26,8 +58,13 @@ export function ContactForm({ encodedEmail }: { encodedEmail: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, topic, locale }),
       });
-      if (res.status === 503) return setStatus("unavailable");
-      if (!res.ok) return setStatus("error");
+      if (!res.ok) {
+        form.querySelector("altcha-widget")?.reset();
+        if (res.status === 503) return setStatus("unavailable");
+        if (res.status === 422) return setStatus("captcha");
+        if (res.status === 429) return setStatus("limit");
+        return setStatus("error");
+      }
       form.reset();
       setStatus("sent");
       measure({ name: "generate_lead", topic });
@@ -103,9 +140,21 @@ export function ContactForm({ encodedEmail }: { encodedEmail: string }) {
         Company
         <input name="company" tabIndex={-1} autoComplete="off" />
       </label>
+      <div ref={slot} className="min-h-28 border-b border-rule px-4 py-4 lg:px-6">
+        {ready ? (
+          <altcha-widget
+            challenge={contactEndpoint}
+            auto="onsubmit"
+            name="altcha"
+            language={locale}
+            workers={2}
+          />
+        ) : null}
+        <noscript>{t("noJs")}</noscript>
+      </div>
       <button
         type="submit"
-        disabled={status === "sending"}
+        disabled={status === "sending" || !ready}
         className="flex min-h-[60px] items-center justify-between bg-blue px-6 font-mono text-[14px] tracking-[0.06em] text-paper uppercase transition-colors hover:bg-ink disabled:opacity-60 max-lg:px-[18px]"
       >
         <span>{status === "sending" ? t("sending") : t("send")}</span>
@@ -118,6 +167,8 @@ export function ContactForm({ encodedEmail }: { encodedEmail: string }) {
       >
         {status === "sent" ? <span className="text-blue">{t("sent")}</span> : null}
         {status === "error" ? <span className="text-ink">{t("error")}</span> : null}
+        {status === "captcha" ? <span className="text-ink">{t("captcha")}</span> : null}
+        {status === "limit" ? <span className="text-ink">{t("limit")}</span> : null}
         {status === "unavailable" ? (
           <span className="flex flex-wrap items-center gap-3 text-ink-2">
             {t("unavailable")} <RevealContact kind="email" encoded={encodedEmail} />

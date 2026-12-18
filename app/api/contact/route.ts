@@ -3,6 +3,7 @@ import { Resend } from "resend";
 import { z } from "zod";
 import { siteConfig } from "@/lib/site-config";
 import { apiOrigin, pagesOrigin } from "@/lib/contact-endpoint";
+import { contactChallenge, verifiedChallenge } from "@/lib/contact-captcha";
 
 const MAX_BODY_BYTES = 16 * 1024;
 
@@ -11,6 +12,7 @@ const schema = z.object({
   email: z.string().trim().email().max(200),
   message: z.string().trim().min(10).max(5000),
   company: z.string().max(200).optional(),
+  altcha: z.string().max(4096).optional(),
   topic: z.enum(["job", "project", "marketing"]).default("project"),
   locale: z.enum(["sr", "en"]).default("sr"),
 });
@@ -50,13 +52,26 @@ function fromPages(request: Request) {
   );
 }
 
+export async function GET(request: Request) {
+  const origin = request.headers.get("origin");
+  const pages = fromPages(request);
+  if (origin && !pages && origin !== new URL(request.url).origin) {
+    return new Response(null, { status: 403 });
+  }
+  const headers = new Headers({ "Cache-Control": "private, no-store", Vary: "Origin" });
+  if (pages) headers.set("Access-Control-Allow-Origin", pagesOrigin);
+  if (!process.env.RESEND_API_KEY)
+    return NextResponse.json({ error: "unavailable" }, { status: 503, headers });
+  return NextResponse.json(await contactChallenge(), { headers });
+}
+
 export function OPTIONS(request: Request) {
   if (!fromPages(request)) return new Response(null, { status: 403 });
   return new Response(null, {
     status: 204,
     headers: {
       "Access-Control-Allow-Origin": pagesOrigin,
-      "Access-Control-Allow-Methods": "POST",
+      "Access-Control-Allow-Methods": "GET, POST",
       "Access-Control-Allow-Headers": "Content-Type",
       Vary: "Origin",
     },
@@ -124,7 +139,6 @@ async function handleContact(request: Request, home: string) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return fail("mail_not_configured", 503);
   const ip = clientIp(request);
-  if (limited(ip)) return fail("rate_limited", 429);
 
   const raw = await request.text().catch(() => "");
   if (raw.length > MAX_BODY_BYTES) return fail("too_large", 413);
@@ -146,16 +160,22 @@ async function handleContact(request: Request, home: string) {
   const done = () =>
     isForm ? noJsPage(locale, true, 200, home) : NextResponse.json({ ok: true });
   if (company) return done();
+  const challengeId = await verifiedChallenge(parsed.data.altcha ?? "");
+  if (!challengeId) return fail("captcha", 422);
+  if (limited(ip)) return fail("rate_limited", 429);
 
   const resend = new Resend(apiKey);
   const from = process.env.CONTACT_FROM ?? "sepic.me <onboarding@resend.dev>";
-  const { error } = await resend.emails.send({
-    from,
-    to: [process.env.CONTACT_TO ?? siteConfig.email],
-    replyTo: email,
-    subject: `[sepic.me] [${topic}] ${oneLine(name)}`,
-    text: `${message}\n\n---\n${oneLine(name)} <${email}>\nlocale: ${locale}\nip: ${ip}`,
-  });
+  const { error } = await resend.emails.send(
+    {
+      from,
+      to: [process.env.CONTACT_TO ?? siteConfig.email],
+      replyTo: email,
+      subject: `[sepic.me] [${topic}] ${oneLine(name)}`,
+      text: `${message}\n\n---\n${oneLine(name)} <${email}>\nlocale: ${locale}\nip: ${ip}`,
+    },
+    { idempotencyKey: "contact/" + challengeId },
+  );
   if (error) {
     return fail("send_failed", 502);
   }

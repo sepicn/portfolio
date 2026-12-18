@@ -48,9 +48,36 @@ async function buildImages() {
   console.log(`Generated responsive images for ${sizes.size} sources`);
 }
 
+// Turbopack sets script.src when it loads a lazy chunk. Under Trusted Types,
+// allow only exact script URLs in this build and the site's GTM container.
+// No default conversion for HTML or JavaScript source is provided.
+const chunks = readdirSync(".next/static/chunks", { recursive: true })
+  .map((file) => file.replaceAll("\\", "/"))
+  .filter((file) => /^[a-zA-Z0-9_./-]+\.js$/.test(file))
+  .map((file) => "/_next/static/chunks/" + file);
+const container = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-N8HZMPBW";
+chunks.push("/altcha-worker.js");
+if (/^GTM-[A-Z0-9]{4,12}$/.test(container)) {
+  chunks.push("https://www.googletagmanager.com/gtm.js?id=" + container);
+}
+const trustedScripts = `<script>(() => {
+  if (!window.trustedTypes) return;
+  const urls = new Set(${JSON.stringify(chunks)});
+  trustedTypes.createPolicy("default", {
+    createScriptURL(value) {
+      if (!urls.has(value)) throw new TypeError("Unrecognized portfolio script");
+      // Turbopack uses the original root-relative src as its chunk registry key.
+      return value;
+    }
+  });
+})();</script>`;
+
 // GitHub Pages serves static files without the Next server's response headers.
 // Only allow the specific inline bootstrap scripts emitted for this document.
 function protect(html) {
+  const start = /<head><meta charset="utf-8"\s*\/?>/i;
+  if (!start.test(html)) throw new Error("Missing charset in HTML head");
+  html = html.replace(start, "$&" + trustedScripts);
   const hashes = new Set();
   for (const [, attrs, body] of html.matchAll(
     /<script\b([^>]*)>([\s\S]*?)<\/script>/gi,
@@ -70,6 +97,7 @@ function protect(html) {
     "object-src 'none'",
     `script-src 'self' https://www.googletagmanager.com ${[...hashes].join(" ")}`,
     "script-src-attr 'none'",
+    "require-trusted-types-for 'script'",
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self' data:",
     `img-src 'self' data: blob: ${analytics}`,
@@ -79,8 +107,6 @@ function protect(html) {
     `form-action 'self' ${backend}`,
     "upgrade-insecure-requests",
   ].join("; ");
-  const start = /<head><meta charset="utf-8"\s*\/?>/i;
-  if (!start.test(html)) throw new Error("Missing charset in HTML head");
   return html.replace(
     start,
     `$&<meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="strict-origin-when-cross-origin">`,
