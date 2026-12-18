@@ -72,12 +72,16 @@ for (const entry of readdirSync(app, { recursive: true })) {
 }
 
 const sitemap = readFileSync(join(out, "sitemap.xml"), "utf8");
-const expected = ["/", "/en", "/cv", "/en/cv"];
-for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) expected.push(route(url));
-for (const path of expected) {
-  if (!pages.has(path)) throw new Error(`Missing static page: ${path}`);
+const expected = new Set();
+for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const path = route(url);
+  if (!url.endsWith("/") || expected.has(path) || !pages.has(path)) {
+    throw new Error(`Invalid sitemap entry: ${url}`);
+  }
+  expected.add(path);
 }
 for (const [path, html] of pages) {
+  if (!expected.has(path)) throw new Error(`Missing sitemap entry: ${path}`);
   for (const [, href] of html.matchAll(/(?:src|href)="(\/[^"]*)"/g)) {
     const { pathname } = new URL(href, origin);
     const dest = join(out, pathname);

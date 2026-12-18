@@ -4,7 +4,17 @@ import { publicPath } from "@/i18n/paths";
 import { siteConfig } from "@/lib/site-config";
 
 export function localePath(locale: string, path: string): string {
-  return publicPath(locale, path);
+  const localized = publicPath(locale, path);
+  // GitHub Pages publishes each route as a directory with an index.html.
+  if (
+    process.env.NEXT_PUBLIC_GITHUB_PAGES === "true" ||
+    process.env.VERCEL_ENV === "production"
+  ) {
+    const [pathname, hash] = localized.split("#", 2);
+    const directory = pathname.endsWith("/") ? pathname : pathname + "/";
+    return hash ? directory + "#" + hash : directory;
+  }
+  return localized;
 }
 
 export function alternatesFor(

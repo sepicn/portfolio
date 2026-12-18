@@ -1,11 +1,25 @@
 import { existsSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import sitemap from "@/app/sitemap";
 import { routing } from "@/i18n/routing";
 import { projects } from "@/content/data/projects";
 import { posts } from "@/content/blog";
 import { alternatesFor, localePath, pageMetadata } from "./seo";
 
 describe("localePath", () => {
+  it("lists both home pages and CVs at their GitHub Pages URLs", () => {
+    vi.stubEnv("NEXT_PUBLIC_GITHUB_PAGES", "true");
+    try {
+      const paths = sitemap().map(({ url }) => new URL(url).pathname);
+      expect(paths).toEqual(expect.arrayContaining(["/", "/en/", "/cv/", "/en/cv/"]));
+      expect(paths.every((path) => path.endsWith("/"))).toBe(true);
+      expect(new Set(paths).size).toBe(paths.length);
+      expect(localePath("sr", "/about#education")).toBe("/o-meni/#education");
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("keeps the default locale at the root and prefixes the others", () => {
     expect(localePath("sr", "/")).toBe("/");
     expect(localePath("sr", "/about")).toBe("/o-meni");

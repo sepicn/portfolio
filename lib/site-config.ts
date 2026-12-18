@@ -5,7 +5,9 @@ const vercelProduction =
 export const siteConfig = {
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
-    (vercelProduction ? `https://${vercelProduction}` : "https://sepic.me"),
+    (process.env.VERCEL_ENV !== "production" && vercelProduction
+      ? `https://${vercelProduction}`
+      : "https://sepic.me"),
   name: "Nikola Šepić",
   email: "sepicnikola@gmail.com",
   phone: "+381 63 7624 555",

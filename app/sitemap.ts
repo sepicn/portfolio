@@ -21,7 +21,9 @@ const dates: Record<string, { date: string }> = lastmod;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
+    "/",
     ...navItems.map((item) => item.href),
+    "/cv",
     "/privacy",
     ...services.map((s) => `/services/${s.id}`),
     ...projects.map((p) => `/projects/${p.slug}`),

@@ -8,7 +8,7 @@ export const websiteId = `${siteConfig.url}/#website`;
 export const businessId = `${siteConfig.url}/#business`;
 
 export const absoluteUrl = (locale: string, path: string) =>
-  `${siteConfig.url}${localePath(locale, path) === "/" ? "" : localePath(locale, path)}`;
+  `${siteConfig.url}${localePath(locale, path)}`;
 
 export function personJsonLd(locale: string) {
   return {
