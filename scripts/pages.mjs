@@ -257,6 +257,21 @@ function protect(html, legacy = false) {
       .digest("base64");
     hashes.add(`'sha256-${hash}'`);
   }
+  // The Cloudflare rule "sepic.me - Strict HTML scripts" pins the two
+  // bootstraps, not the versioned JS bundles. Before changing a bootstrap,
+  // add the new hash at the edge, deploy, then retire the previous hash.
+  const edgeHashes = [
+    "'sha256-jTeiQjWVXUY8EuCfW2fN1mp0TynxpnIDNmKD4OWJtfM='",
+    "'sha256-f7m6UV4JHtd6bhwiPJchtNKigDKo7hCvqcuF5sanjmY='",
+  ];
+  if (
+    !legacy &&
+    (hashes.size !== edgeHashes.length || edgeHashes.some((hash) => !hashes.has(hash)))
+  ) {
+    throw new Error(
+      "Update the Cloudflare script hashes before deployment: " + [...hashes].join(" "),
+    );
+  }
   const analytics =
     "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://www.googleadservices.com https://*.doubleclick.net";
   const backend = "https://portfolio-peach-six-ro1gqs37i3.vercel.app/api/contact";
@@ -264,7 +279,7 @@ function protect(html, legacy = false) {
     "default-src 'self'",
     "base-uri 'none'",
     "object-src 'none'",
-    `script-src ${legacy ? "'self' https://www.googletagmanager.com" : "'strict-dynamic'"} ${[...hashes].join(" ")}`,
+    `script-src ${legacy ? "" : "'strict-dynamic' "}'self' https://www.googletagmanager.com ${[...hashes].join(" ")}`,
     "script-src-attr 'none'",
     "require-trusted-types-for 'script'",
     "style-src 'self' 'unsafe-inline'",
